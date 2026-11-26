@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoolLedger — Pool Route Chemical Variance & Margin Sandbox</title>
+  <style>
+    :root { --bg: #090d16; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #06b6d4; --blue: #3b82f6; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--accent); color: var(--accent); font-size: 12px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    p.sub { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    label span { color: var(--text); font-weight: 700; }
+    input[type=range] { width: 100%; margin-bottom: 20px; accent-color: var(--blue); cursor: pointer; }
+    .metric-label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .metric-val { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin: 4px 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 8px 0; border-top: 1px solid var(--border); }
+    .btn { display: block; width: 100%; text-align: center; padding: 12px; background: var(--accent); color: #083344; font-weight: 800; text-decoration: none; border-radius: 10px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">APUMIA SPACE • SYSTEM #35 LIVE SANDBOX • POOL ROUTE CHEMICAL AUDITOR</div>
+    <h1>PoolLedger — Chemical Variance & Surcharge Engine</h1>
+    <p class="sub">Stop losing net margin on high-chlorine summer pools in FL, TX, AZ & CA ($149/mo per route).</p>
+
+    <div class="grid">
+      <div class="card">
+        <label>Total Pools on Weekly Route <span id="poolsVal">90 Pools</span></label>
+        <input type="range" id="pools" min="30" max="250" step="10" value="90" oninput="calc()" />
+
+        <label>High-Chlorine "Bleeder" Pools <span id="bleedVal">35 Pools</span></label>
+        <input type="range" id="bleed" min="5" max="120" step="5" value="35" oninput="calc()" />
+
+        <label>Avg Monthly Chemical Overrun / Pool <span id="ovVal">$22 / mo</span></label>
+        <input type="range" id="ov" min="10" max="50" step="2" value="22" oninput="calc()" />
+      </div>
+
+      <div class="card">
+        <div class="metric-label">Recovered Annual Chemical Margin</div>
+        <div class="metric-val" id="recVal">$9,240.00</div>
+
+        <div class="row"><span>Monthly Surcharge Pipeline</span><strong id="moVal">$770.00 / mo</strong></div>
+        <div class="row"><span>SaaS Subscription ($149/route)</span><strong>$149.00 / mo</strong></div>
+        <div class="row"><span>Net Route Profit Gain</span><strong id="netVal">+$7,452.00 / yr</strong></div>
+        <div class="row"><span>Fluid Ounce Precision</span><strong style="color:#10b981">PROVEN (Integer fl oz)</strong></div>
+
+        <a class="btn" href="https://github.com" target="_blank">Inspect Architecture & SBOM ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calc() {
+      const pools = parseInt(document.getElementById("pools").value, 10);
+      const bleed = Math.min(pools, parseInt(document.getElementById("bleed").value, 10));
+      const ov = parseInt(document.getElementById("ov").value, 10);
+
+      document.getElementById("poolsVal").textContent = pools + " Pools";
+      document.getElementById("bleedVal").textContent = bleed + " Pools";
+      document.getElementById("ovVal").textContent = "$" + ov + " / mo";
+
+      const moCents = bleed * ov * 100;
+      const annCents = moCents * 12;
+      const netCents = annCents - (14900 * 12);
+
+      document.getElementById("moVal").textContent = "$" + (moCents / 100).toFixed(2) + " / mo";
+      document.getElementById("recVal").textContent = "$" + (annCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+      document.getElementById("netVal").textContent = (netCents >= 0 ? "+$" : "-$") + (Math.abs(netCents) / 100).toLocaleString("en-US", { minimumFractionDigits: 2 }) + " / yr";
+    }
+    calc();
+  </script>
+</body>
+</html>
