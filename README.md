@@ -1,3 +1,5 @@
+[![M8ven Score](https://m8ven.ai/badge/mcp/apumiaaifund/pool-ledger-demo)](https://m8ven.ai/mcp/apumiaaifund/pool-ledger-demo?s=readme)
+
 ---
 project: pool-ledger
 category: Vertical B2B SaaS & Pool Route Chemical Margin Auditor
